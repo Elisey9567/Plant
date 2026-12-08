@@ -1,0 +1,57 @@
+@import "tailwindcss";
+body {
+  background: #faf9f5;
+  color: #202c26;
+  font:
+    1rem/1.6 system-ui,
+    sans-serif;
+}
+main {
+  max-width: 52rem;
+  margin: auto;
+  padding: clamp(1.5rem, 5vw, 4rem) 1.5rem;
+}
+h1,
+h2 {
+  line-height: 1.2;
+  font-weight: 650;
+  margin: 1.3em 0 0.45em;
+}
+h1 {
+  font-size: 2.5rem;
+}
+h2 {
+  font-size: 1.5rem;
+}
+p,
+li {
+  margin: 0.5em 0;
+}
+ul,
+ol {
+  padding-left: 1.5em;
+}
+ul {
+  list-style: disc;
+}
+ol {
+  list-style: decimal;
+}
+a {
+  color: #185842;
+  text-decoration: underline;
+}
+article {
+  border-top: 1px solid #c0ccc4;
+  margin-top: 2rem;
+}
+input,
+button {
+  border: 1px solid #80968b;
+  border-radius: 0.3em;
+  padding: 0.35em 0.6em;
+}
+button {
+  margin-left: 0.5em;
+  cursor: pointer;
+}
