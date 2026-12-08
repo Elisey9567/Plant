@@ -2,6 +2,14 @@
 
 Decisions and why. Append-only, newest entries first. A decision gets a stable name after the ⚖️ sign and three fields: decided, rejected, owner's words. Thinking that is not a decision goes in as a plain entry with a date and the author.
 
+## 2026-12-08 · Codex · ⚖️ release-dispatch · Очередь выпусков открывается первой
+
+**Decided.** Стартовый экран — очередь, цели перехода — профили Instagram и VK. Журнал доступен из меню.
+
+**Rejected.** Технический журнал как стартовый экран отвлекает от управления выпусками.
+
+**Owner's words.** «Стартовый экран делай по рауту /admin».
+
 ## 2026-12-08 13:04 · Codex · ⚖️ convex-local-first · Подключение базы остаётся за владельцем
 
 **Decided.** Установлены клиент Convex и пустая схема. Без URL приложение работает локально. Когда понадобится база, владелец запускает `npx convex dev` в папке main и входит в свой аккаунт.

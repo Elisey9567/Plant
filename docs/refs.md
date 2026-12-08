@@ -1,0 +1,1 @@
+[Buffer](https://support.buffer.com/en-us/articles/scheduling-posts-4Qdld7giAZ) — очередь и предпросмотр. [TikTok Creative Center](https://ads.tiktok.com/resources/help/article/how-to-use-the-top-ads-dashboard) — сравнение форматов и первых кадров.
