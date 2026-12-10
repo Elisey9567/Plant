@@ -205,6 +205,7 @@ export default function Dispatch({ children }: { children: ReactNode }) {
                       <span>Время</span>
                       <span>Ролик / площадка</span>
                       <span>Цель</span>
+                      <span>Ответственный</span>
                       <span>Статус</span>
                     </div>
                     {visible.map((i) => (
@@ -225,6 +226,7 @@ export default function Dispatch({ children }: { children: ReactNode }) {
                           </span>
                         </span>
                         <span>{items[i].target || "Выбрать"}</span>
+                        <span className="assignee">Не назначен</span>
                         <span
                           className={
                             "state s" + (i < 3 ? 0 : items[i].ready ? 1 : 2)

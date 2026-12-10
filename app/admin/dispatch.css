@@ -170,12 +170,21 @@
 }
 .columns {
   display: grid;
-  grid-template-columns: 48px minmax(110px, 1fr) 68px 87px;
+  grid-template-columns: 48px minmax(110px, 1fr) 68px 100px 87px;
   gap: 8px;
   align-items: center;
   text-align: left;
   width: 100%;
   padding: 10px;
+}
+.rows {
+  overflow-x: auto;
+}
+.columns {
+  min-width: 430px;
+}
+.assignee {
+  color: #536471;
 }
 .rowlabels {
   background: #f0f3f6;
@@ -383,7 +392,7 @@
     grid-template-columns: 1fr;
   }
   .columns {
-    grid-template-columns: 40px minmax(0, 1fr) 60px 75px;
+    grid-template-columns: 40px minmax(0, 1fr) 60px 96px 75px;
     font-size: 12px;
     gap: 5px;
   }
