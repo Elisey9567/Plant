@@ -2,6 +2,14 @@
 
 Decisions and why. Append-only, newest entries first. A decision gets a stable name after the ⚖️ sign and three fields: decided, rejected, owner's words. Thinking that is not a decision goes in as a plain entry with a date and the author.
 
+## 2026-12-11 00:09 · Codex · ⚖️ production-statuses · Четыре статуса производства
+
+**Decided.** Статусов производства четыре — идея, сборка, очередь, вышло.
+
+**Rejected.** Пятый статус «черновик».
+
+**Owner's words.** «Запиши в docs/journal.md решение по форме из AGENTS.md: статусов производства четыре — идея, сборка, очередь, вышло.»
+
 ## 2026-12-08 · Codex · ⚖️ release-dispatch · Очередь выпусков открывается первой
 
 **Decided.** Стартовый экран — очередь, цели перехода — профили Instagram и VK. Журнал доступен из меню.
