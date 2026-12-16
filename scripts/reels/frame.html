@@ -1,0 +1,120 @@
+<!doctype html><meta charset="utf-8" /><style>
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    width: 1080px;
+    height: 1920px;
+    background: #152947;
+    color: #fff;
+    font: 700 72px Arial;
+    overflow: hidden;
+  }
+  main {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    text-align: center;
+    padding: 80px;
+  }
+  img,
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  strong {
+    color: #ff826e;
+    font-size: 240px;
+  }
+  article {
+    background: white;
+    color: #182a44;
+    border-radius: 44px;
+    padding: 70px;
+    text-align: left;
+  }
+  small {
+    display: block;
+    color: #546781;
+    margin-bottom: 50px;
+  }
+  header,
+  footer {
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  header {
+    top: 8%;
+    text-shadow: 0 2px 12px #111;
+  }
+  footer {
+    bottom: 15%;
+  }
+  span {
+    background: #152947ed;
+    border-radius: 20px;
+    padding: 10px 24px;
+  }
+</style>
+<main></main>
+<header></header>
+<footer><span></span></footer>
+<script>
+  const main = document.querySelector("main");
+  let media;
+  function add(tag, text, parent = main) {
+    let el = document.createElement(tag);
+    el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  window.setup = async ({ frame, title }) => {
+    main.replaceChildren();
+    media = null;
+    document.querySelector("header").textContent = title;
+    if (frame.type === "number") {
+      add("strong", frame.value);
+      add("div", frame.caption);
+    }
+    if (frame.type === "post") {
+      const card = add("article", "");
+      add("small", frame.author, card);
+      add("div", frame.body, card);
+    }
+    if (frame.type === "image") {
+      media = add("img", "");
+      media.src = frame.url;
+      await media.decode();
+    }
+    if (frame.type === "video") {
+      media = add("video", "");
+      await new Promise((ok, no) => {
+        media.onloadeddata = ok;
+        media.onerror = () => no(Error("Видео не читается"));
+        media.src = frame.url;
+      });
+    }
+  };
+  window.paint = async ({ word, time, fraction, start }) => {
+    document.querySelector("span").textContent = word;
+    if (media?.tagName === "IMG")
+      media.style.transform = "scale(" + (1 + 0.12 * fraction) + ")";
+    if (media?.tagName === "VIDEO") {
+      const t = start + time;
+      if (t >= media.duration) throw Error("Видео короче бита");
+      if (Math.abs(media.currentTime - t) > 0.001)
+        await new Promise((ok) => {
+          media.onseeked = ok;
+          media.currentTime = t;
+        });
+    }
+  };
+</script>
