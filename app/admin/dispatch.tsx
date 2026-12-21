@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
+import Publication from "./publication";
 import "./dispatch.css";
 const goals = {
   VK: "https://vk.ru/followthe_white_rabbit",
@@ -23,7 +24,13 @@ const defaults: Item[] = examples.map((_, i) => ({
 }));
 const status = (i: number, item: Item) =>
   i < 3 ? "Вышел" : item.ready ? "Готов" : "На проверке";
-const tabs = ["Выпуски", "Форматы и референсы", "Что повторить", "Журнал"];
+const tabs = [
+  "Выпуски",
+  "Форматы и референсы",
+  "Что повторить",
+  "Журнал",
+  "Публикация",
+];
 function Cover({ i, playing = false }: { i: number; playing?: boolean }) {
   return (
     <div
@@ -125,7 +132,7 @@ export default function Dispatch({ children }: { children: ReactNode }) {
               aria-current={tab === n ? "page" : undefined}
               onClick={() => setTab(n)}
             >
-              <strong>{["▤", "▦", "↗", "≡"][n]}</strong>
+              <strong>{["▤", "▦", "↗", "≡", "➤"][n]}</strong>
               {name}
             </button>
           ))}
@@ -149,11 +156,12 @@ export default function Dispatch({ children }: { children: ReactNode }) {
                     "Форматы и референсы",
                     "Что повторить",
                     "Журнал проекта",
+                    "Очередь публикации",
                   ][tab]
                 }
               </h1>
             </div>
-            <span className="mode">Демо · локально</span>
+            {tab !== 4 && <span className="mode">Демо · локально</span>}
           </div>
           {tab === 0 && (
             <>
@@ -336,6 +344,7 @@ export default function Dispatch({ children }: { children: ReactNode }) {
               ))}
             </section>
           )}
+          {tab === 4 && <Publication />}
           <div hidden={tab !== 3} className="journal box">
             {children}
           </div>
