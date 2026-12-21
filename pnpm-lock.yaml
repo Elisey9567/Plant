@@ -36,6 +36,9 @@ importers:
       '@types/react-dom':
         specifier: ^19
         version: 19.3.0(@types/react@19.3.3)
+      convex-test:
+        specifier: ^0.0.76
+        version: 0.0.76(convex@1.51.1(react@19.3.1))
       eslint:
         specifier: ^9.39.5
         version: 9.39.5(jiti@2.7.0)(supports-color@7.2.0)
@@ -1290,6 +1293,11 @@ packages:
 
   convert-source-map@2.0.0:
     resolution: {integrity: sha512-Kvp459HrV2FEJ1CAsi1Ku+MY3kasH19TFykTz2xWmMeq6bk2NU3XXvfJ+Q61m0xktWwt+1HSYf3JZsTms3aRJg==}
+
+  convex-test@0.0.76:
+    resolution: {integrity: sha512-I0btEK1YAdqUMm056EEJOQk5IMmQvWlOg5jvPH7Q/yuw0M0RNQSmS+14s8VpAy5Lt3Ww9xUwt9JZtS7b6oAvPQ==}
+    peerDependencies:
+      convex: ^1.46.0
 
   convex@1.51.1:
     resolution: {integrity: sha512-LAtNLHcSmLJrzIGi+NieEqeDrRv5APTeNFaNsp7PVY98LM4e5VDZer8JRoGe0mXCcg2oAVOUTsP4QjivKkOiow==}
@@ -3853,6 +3861,10 @@ snapshots:
   concat-map@0.0.1: {}
 
   convert-source-map@2.0.0: {}
+
+  convex-test@0.0.76(convex@1.51.1(react@19.3.1)):
+    dependencies:
+      convex: 1.51.1(react@19.3.1)
 
   convex@1.51.1(react@19.3.1):
     dependencies:
