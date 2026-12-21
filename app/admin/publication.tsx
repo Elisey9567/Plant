@@ -75,6 +75,7 @@ export default function Publication() {
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [checking, setChecking] = useState(false);
   const [storageId, setStorageId] = useState("");
 
   const run = useCallback(async (task: () => Promise<Dashboard>) => {
@@ -99,6 +100,30 @@ export default function Publication() {
     const timer = window.setTimeout(() => run(getDashboard), 0);
     return () => window.clearTimeout(timer);
   }, [run]);
+
+  async function checkConnection() {
+    setChecking(true);
+    setBusy(true);
+    setNotice("");
+    setError("");
+    try {
+      const result = await request<{ ok: boolean; detail: string }>(
+        "checkTelegram",
+      );
+      if (result.ok) setNotice(result.detail);
+      else setError(result.detail);
+    } catch (e) {
+      setError(
+        e instanceof Error &&
+          !(e instanceof TypeError || e instanceof SyntaxError)
+          ? e.message
+          : "Нет связи с сервером. Повторите проверку.",
+      );
+    } finally {
+      setChecking(false);
+      setBusy(false);
+    }
+  }
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -150,6 +175,13 @@ export default function Publication() {
         </div>
         <div className="pub-summary">
           <span>Раз в 30 минут · один ролик за запуск</span>
+          <button
+            type="button"
+            disabled={busy || !data}
+            onClick={checkConnection}
+          >
+            {checking ? "Проверяем…" : "Проверить подключение"}
+          </button>
           <button
             type="button"
             disabled={busy}
