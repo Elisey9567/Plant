@@ -47,6 +47,7 @@
   transform: translateX(16px);
 }
 .pub-summary {
+  flex-wrap: wrap;
   padding: 9px 15px;
   justify-content: space-between;
   color: #53677c;

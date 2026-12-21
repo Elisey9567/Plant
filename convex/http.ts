@@ -1,3 +1,4 @@
+import { checkTelegram } from "./telegram";
 import { httpRouter, httpActionGeneric } from "convex/server";
 import { queue } from "./queueApi";
 
@@ -38,6 +39,13 @@ http.route({
           return new Response(null, { status: 400 });
         await ctx.runMutation(queue.setDoor, { door, enabled: args.enabled });
         return Response.json(await ctx.runQuery(queue.dashboard, { door }));
+      case "checkTelegram":
+        return Response.json(
+          await checkTelegram(
+            process.env.TELEGRAM_BOT_TOKEN?.trim(),
+            process.env.TELEGRAM_CHAT_ID?.trim(),
+          ),
+        );
       case "dashboard":
         return Response.json(await ctx.runQuery(queue.dashboard, { door }));
       default:

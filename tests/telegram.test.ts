@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { sendVideo } from "../convex/telegram";
+import { checkTelegram, sendVideo } from "../convex/telegram";
 
 const channel = "@HOW_TO_TRAIN_YOUR_LANGUAGE";
 const token = "test-token";
@@ -73,4 +73,53 @@ it.each([
   expect(result.status).toBe("review");
   expect(JSON.stringify(result)).not.toContain(token);
   expect(request).toHaveBeenCalledOnce();
+});
+
+const fake = "123:test";
+it.each([
+  ["administrator", true, true],
+  ["administrator", false, false],
+  ["member", true, false],
+  ["left", false, false],
+] as const)(
+  "checks %s with post permission %s without sending anything",
+  async (status, can_post_messages, ok) => {
+    const bot = { id: 123, is_bot: true, username: "demo_bot" };
+    const call = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(Response.json({ ok: true, result: bot }))
+      .mockResolvedValueOnce(
+        Response.json({
+          ok: true,
+          result: { user: bot, status, can_post_messages },
+        }),
+      );
+    vi.stubGlobal("fetch", call);
+    const result = await checkTelegram(fake, channel);
+    expect(result.ok).toBe(ok);
+    expect(result.detail).toContain("@demo_bot");
+    expect(
+      call.mock.calls.map(([url]) => String(url).split("/").pop()),
+    ).toEqual(["getMe", "getChatMember"]);
+    expect(JSON.parse(String(call.mock.calls[1][1]?.body))).toEqual({
+      chat_id: channel,
+      user_id: 123,
+    });
+  },
+);
+it("never forwards secrets or probes with missing configuration", async () => {
+  const call = vi
+    .fn()
+    .mockRejectedValueOnce(new Error(fake))
+    .mockResolvedValueOnce(new Response(fake, { status: 401 }));
+  vi.stubGlobal("fetch", call);
+  expect((await checkTelegram(undefined, channel)).ok).toBe(false);
+  expect((await checkTelegram(fake, undefined)).ok).toBe(false);
+  expect(call).not.toHaveBeenCalled();
+  for (let i = 0; i < 2; i++) {
+    const result = await checkTelegram(fake, channel);
+    expect(result.ok).toBe(false);
+    expect(result.detail).not.toContain(fake);
+  }
+  expect(call).toHaveBeenCalledTimes(2);
 });
